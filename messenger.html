@@ -531,7 +531,7 @@ table.rights select.lv-edit{color:#1f6b3a;font-weight:600}
 /* ---------- Мессенджер (прототип) ---------- */
 .proto-bar{background:var(--amber-bg);color:#6E4A12;font-size:13px;padding:8px 18px;border-bottom:1px solid #EED9AE;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .proto-bar b{font-weight:650}
-.proto-bar span{flex:1;min-width:260px}
+.proto-bar>span{flex:1;min-width:260px}
 .proto-bar button{border:1px solid #DDBE84;background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:12.5px}
 .wrap.chatwrap{padding-top:14px}
 .msgr{display:grid;grid-template-columns:300px minmax(0,1fr) 290px;height:calc(100vh - 190px);min-height:560px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -765,6 +765,99 @@ dialog .df button.primary{background:var(--green);color:#fff;border-color:var(--
 .tgmsg b{color:#2D6E8E}
 .tgbtn{display:block;margin-top:6px;text-align:center;background:#EAF2F8;color:#2D6E8E;border-radius:8px;padding:6px;font-weight:600}
 .tgcode{font-family:ui-monospace,Menlo,monospace;background:var(--paper);border:1px dashed var(--line);border-radius:8px;padding:6px 10px;display:inline-block}
+
+/* ---------- телефон и планшет ---------- */
+.pb-x{display:none}.info-x{display:none}.pb-short{display:none}.navshade{display:none}
+@media (max-width:860px){
+ html,body{height:100%;overflow:hidden}
+ body{-webkit-text-size-adjust:100%}
+ .proto-bar{padding:6px 10px 6px 12px;font-size:12px;gap:6px;flex-wrap:nowrap;align-items:center}
+ .proto-bar .pb-long{display:none}
+ .proto-bar>.pb-short{display:block;min-width:0!important;flex:1;line-height:1.3;color:#6E4A12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #demoIncoming .pb-short{display:inline}
+ .proto-bar .pb-short b{display:block}
+ .proto-bar #demoIncoming{flex:none;font-size:11.5px;padding:4px 8px;white-space:nowrap}
+ .proto-bar #demoIncoming::after{content:''}
+ .pb-x{display:grid;place-items:center;flex:none;width:26px;height:26px;padding:0!important;border-radius:50%!important}
+ body.pb-hidden .proto-bar{display:none}
+ .top{padding:8px 10px;gap:6px;min-height:54px;flex-wrap:nowrap;position:relative;z-index:5}
+ .top .crumb{display:none}
+ .top h1{font-size:19px}
+ .top .menu-btn,.top .button,.top .bell{height:38px;min-width:38px;padding:0 10px;display:inline-grid;place-items:center;border-radius:10px;font-size:16px}
+ .top .menu-btn span,.top .button span{display:none}
+ .top .bell{width:38px;padding:0}
+ .navshade{position:fixed;inset:0;background:rgba(10,30,20,.4);z-index:40}
+ body.nav-open .navshade{display:block}
+ aside.side{z-index:50}
+ .wrap.chatwrap{padding:0}
+ .msgr,.msgr.noinfo,.msgr.showinfo{position:fixed;left:0;right:0;bottom:0;top:var(--topH,110px);height:auto;min-height:0;border:0;border-radius:0;display:block}
+ .msgr .clist{display:flex;flex-direction:column;height:100%;border:0}
+ .msgr .clist .ccol{display:contents}
+ .msgr .clist .head{order:0;padding:10px 12px 6px;border:0}
+ .msgr .clist .head input{font-size:16px;padding:9px 12px;border-radius:12px}
+ .msgr .clist .head .iconbtn{display:none}
+ .ctabs{order:1;flex-direction:row;gap:6px;padding:4px 12px 10px;background:#fff;border:0;border-bottom:1px solid var(--line-2);overflow-x:auto;scrollbar-width:none;flex:none}
+ .ctabs::-webkit-scrollbar{display:none}
+ .ctabs button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:18px;background:var(--paper);font-size:13.5px;line-height:1;white-space:nowrap}
+ .ctabs button svg{width:17px;height:17px}
+ .ctabs button.on{background:var(--forest);color:var(--lime)}
+ .ctabs .rcnt{position:static;border:0;margin-left:1px;min-width:18px;line-height:18px}
+ .listhead{display:none}
+ .msgr .chats{order:2;flex:1;overflow:auto;padding:4px 6px calc(12px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+ .chat{grid-template-columns:48px minmax(0,1fr) auto;gap:1px 10px;padding:9px 8px;border-radius:12px}
+ .chat .ava{width:48px;height:48px}
+ .chat .nm{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+ .chat .pv{font-size:13.5px;min-width:0}
+ .chat .ktype{font-size:10px;padding:0 5px;margin-right:5px}
+ .chat .tm{font-size:12px}
+ .msgr .conv{display:none;height:100%}
+ .msgr.open .clist{display:none}
+ .msgr.open .conv{display:flex}
+ .conv .cbar{padding:8px 8px;gap:8px;min-height:56px}
+ .conv .cbar .ava{width:38px;height:38px;font-size:13px}
+ .conv .cbar .t b{font-size:15.5px}
+ .conv .cbar .t b .ktype{display:none}
+ .conv .cbar .t small{font-size:12px}
+ .conv .cbar #muteBtn{display:none}
+ .back-m{display:grid}
+ .taskhead{padding:6px 10px;gap:8px;font-size:12px}
+ .taskhead span:nth-child(2){display:none}
+ .feed{padding:10px 10px 6px}
+ .m{max-width:86%}
+ .m .bub{font-size:15px}
+ .m .acts{top:auto;bottom:calc(100% + 4px);right:0;left:auto;display:none;flex-wrap:nowrap}
+ .m.mine .acts{right:0;left:auto}
+ .m:not(.mine) .acts{left:0;right:auto}
+ .m:hover .acts{display:none}
+ .m.show .acts{display:flex}
+ .m.show .bub{box-shadow:0 0 0 2px var(--green-2)}
+ .m .acts button{padding:6px 9px;font-size:13px}
+ .compose{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+ .compose textarea{font-size:16px;min-height:42px;border-radius:21px;padding:10px 14px}
+ .compose .send{height:42px;width:42px;padding:0;border-radius:50%;font-size:0;flex:none}
+ .compose .send::after{content:'➤';font-size:17px}
+ .compose .iconbtn{height:42px;width:42px;border-radius:50%}
+ .compose .chint{display:none}
+ .mention{left:8px;right:8px;bottom:62px}
+ .msgr.showinfo .info{display:block!important;position:fixed;inset:var(--topH,110px) 0 0 0;z-index:30;padding:12px 16px calc(16px + env(safe-area-inset-bottom));background:#fff;overflow:auto}
+ .info-x{display:flex;align-items:center;gap:8px;border:0;background:var(--paper);border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer;margin-bottom:8px}
+ #toasts{left:10px;right:10px;width:auto;top:calc(var(--topH,110px) + 8px);bottom:auto}
+ .ntf{font-size:14px}
+ dialog{width:100vw;max-width:100vw;max-height:92dvh;margin:auto 0 0;border-radius:16px 16px 0 0}
+ dialog .two{grid-template-columns:1fr}
+ dialog input,dialog select,dialog textarea{font-size:16px}
+ #taskPage{width:100vw}
+ #taskPage .grid{grid-template-columns:1fr;padding:12px}
+ #taskPage .chatbox{height:60dvh}
+ .tgphone{display:none}
+ .popover{max-width:calc(100vw - 20px)}
+}
+@media (max-width:380px){
+ .top h1{font-size:17px}
+ .chat{grid-template-columns:42px minmax(0,1fr) auto}.chat .ava{width:42px;height:42px;font-size:13px}
+ .chat .ktype{font-size:9.5px;padding:0 4px;margin-right:4px}
+ .proto-bar #demoIncoming{font-size:11px;padding:4px 6px}
+}
 </style>
 
 <aside class="side" id="side">
@@ -782,13 +875,13 @@ dialog .df button.primary{background:var(--green);color:#fff;border-color:var(--
  <div class="me"><div><b>Попова В.Я.</b>Бухгалтер · Бухгалтер по первичной документации<small class="myteam">Тройка 1 · ведущий: Васильева Г.О.</small></div><div class="acts"><button>Выйти</button></div></div>
 </aside>
 <main>
- <div class="proto-bar"><span><b>Пример мессенджера в рабочей программе.</b> Сотрудники и задачи вымышленные, ничего не сохраняется. Попробуйте: разделы слева; ⓘ — сведения о чате и вложения; раздел «Задачи» → «Открыть задачу»; выделите текст в сообщении и нажмите правую кнопку мыши.</span><button type="button" id="demoIncoming">Показать входящее сообщение</button></div>
+ <div class="proto-bar" id="protoBar"><span class="pb-short"><b>Пример мессенджера</b>Данные вымышленные</span><span class="pb-long"><b>Пример мессенджера в рабочей программе.</b> Сотрудники и задачи вымышленные, ничего не сохраняется. Попробуйте: разделы слева; ⓘ — сведения о чате и вложения; раздел «Задачи» → «Открыть задачу»; выделите текст в сообщении и нажмите правую кнопку мыши.</span><button type="button" id="demoIncoming"><span class="pb-long">Показать входящее сообщение</span><span class="pb-short">🔔 Уведомление</span></button><button type="button" class="pb-x" id="pbX" aria-label="Скрыть подсказку">✕</button></div>
  <div class="top">
-  <button class="menu-btn" type="button" onclick="document.body.classList.toggle('nav-open')">☰ Меню</button>
+  <button class="menu-btn" type="button" aria-label="Меню" onclick="document.body.classList.toggle('nav-open')">☰<span> Меню</span></button>
   <div><div class="crumb"><span>ХЕЛФЕР / Сообщения</span></div><h1>Сообщения</h1></div>
   <div class="sp"></div>
-  <button class="button" type="button" id="tgBtn">✈ Уведомления в Телеграм</button>
-  <button class="button" type="button" id="newChatBtn">＋ Новый чат</button>
+  <button class="button" type="button" id="tgBtn" title="Уведомления в Телеграм" aria-label="Уведомления в Телеграм">✈<span> Уведомления в Телеграм</span></button>
+  <button class="button" type="button" id="newChatBtn" title="Новый чат" aria-label="Новый чат">＋<span> Новый чат</span></button>
   <a class="bell has" href="#" title="Колокольчик остаётся: события задач и объявления" aria-label="Уведомления"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.5A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.5L18 12.6V9a6 6 0 0 0-6-6Zm-2.2 15.5a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="badge">2</span></a>
  </div>
  <div class="wrap chatwrap">
@@ -863,6 +956,7 @@ dialog .df button.primary{background:var(--green);color:#fff;border-color:var(--
 </dialog>
 
 <div id="toasts" aria-live="polite"></div>
+<div class="navshade" onclick="document.body.classList.remove('nav-open')"></div>
 <input type="file" id="fileIn" hidden multiple>
 <script>// Прототип мессенджера ХЕЛФЕР, версия 2. Всё в памяти страницы, ничего не отправляется.
 const ME = 'pop';
@@ -1036,13 +1130,13 @@ function openChat(id) {
     <div class="replying" id="replying"><div id="replyTxt"></div><button class="iconbtn" id="replyX" aria-label="Отменить ответ">✕</button></div>
     <div class="attach" id="attach"></div>
     <div class="mention" id="mention"></div>
-    <div class="row"><button class="iconbtn" id="clip" title="Прикрепить файл или фото (до 20 МБ)" aria-label="Прикрепить">📎</button><textarea id="txt" rows="1" placeholder="Сообщение… (@ — упомянуть коллегу)"></textarea><button class="send" id="sendBtn">Отправить</button></div>
+    <div class="row"><button class="iconbtn" id="clip" title="Прикрепить файл или фото (до 20 МБ)" aria-label="Прикрепить">📎</button><textarea id="txt" rows="1" placeholder="${innerWidth > 860 ? 'Сообщение… (@ — упомянуть коллегу)' : 'Сообщение…'}"></textarea><button class="send" id="sendBtn">Отправить</button></div>
     <div class="chint">Enter — отправить, Shift+Enter — новая строка. Своё сообщение можно изменить или удалить в течение 5 минут.</div>` :
     inactive(c) ? '<div class="inactive">Чат неактивен. Переписка сохранена, писать в него нельзя.</div>' : '<div class="ro">В «Объявлениях» пишут директор и главный бухгалтер. Обсудить — в «Общем чате».</div>'}</div>`;
   renderFeed(c); renderInfo(c); renderList();
   $('#msgr').classList.add('open');
   bindConv(c);
-  if (canWrite && innerWidth > 820) $('#txt').focus();
+  if (canWrite && innerWidth > 860) $('#txt').focus();
 }
 
 // правая панель: действия и вложения по типам
@@ -1057,7 +1151,7 @@ function attachments(c) {
 }
 function renderInfo(c) {
   const A = attachments(c);
-  let h = `<div class="itop">${chatAva(c)}<b>${esc(chatName(c))}</b><small>${c.kind === 'p' ? P[c.with].r : c.kind === 'task' ? 'Переписка задачи' : c.kind === 'chan' ? 'Канал объявлений' : c.kind === 'all' ? 'Все сотрудники' : 'Групповой чат'}</small></div>`;
+  let h = `<button class="info-x" type="button" onclick="document.getElementById('msgr').classList.remove('showinfo')">← К переписке</button><div class="itop">${chatAva(c)}<b>${esc(chatName(c))}</b><small>${c.kind === 'p' ? P[c.with].r : c.kind === 'task' ? 'Переписка задачи' : c.kind === 'chan' ? 'Канал объявлений' : c.kind === 'all' ? 'Все сотрудники' : 'Групповой чат'}</small></div>`;
   h += `<div class="quick">${inactive(c) ? '' : `<button data-q="task"><b>📋</b>Поставить задачу</button>`}${c.kind === 'task' ? '<button data-q="open"><b>↗</b>Открыть задачу</button>' : ''}<button data-q="search"><b>🔍</b>Поиск в чате</button><button data-q="mute"><b>${c.muted ? '🔔' : '🔕'}</b>${c.muted ? 'Включить звук' : 'Без звука'}</button>${c.kind === 'grp' && c.id !== 'trio' ? '<button data-q="add"><b>＋</b>Добавить участника</button>' : ''}</div>`;
   if (c.kind === 'task') { const k = c.task; h += `<h3>Задача</h3><div class="kv"><span>Клиент</span><b>${esc(k.client)}</b><span>Статус</span><b>${k.st}</b><span>Срок</span><b>${k.due}</b><span>Исполнитель</span><b>${P[k.main].n}</b><span>Наблюдатель</span><b>${P[k.second].n}</b></div>`; }
   h += `<h3>Вложения</h3><div class="atabs" id="atabs"><button data-a="media" class="${atab === 'media' ? 'on' : ''}">Медиа · ${A.media.length}</button><button data-a="docs" class="${atab === 'docs' ? 'on' : ''}">Документы · ${A.docs.length}</button><button data-a="links" class="${atab === 'links' ? 'on' : ''}">Ссылки · ${A.links.length}</button></div><div id="alist">${attList(A)}</div>`;
@@ -1094,6 +1188,7 @@ function bindConv(c) {
   $('#msq').oninput = e => { searchQ = e.target.value.trim(); renderFeed(c); const n = searchQ ? c.msgs.filter(m => (m.txt || '').toLowerCase().includes(searchQ.toLowerCase())).length : 0; $('#msn').textContent = searchQ ? `найдено: ${n}` : ''; $('#feed mark')?.scrollIntoView({block: 'center'}); };
   if ($('#toTask')) $('#toTask').onclick = () => openTaskPage(c);
   $('#feed').onclick = e => {
+    if (matchMedia('(hover: none), (max-width: 860px)').matches && !e.target.closest('[data-act],[data-like],[data-readers],a')) { const mm = e.target.closest('.m'); document.querySelectorAll('.m.show').forEach(x => x !== mm && x.classList.remove('show')); if (mm) mm.classList.toggle('show'); return; }
     const rd = e.target.closest('[data-readers]'); if (rd) { showReaders(c, +rd.dataset.readers, rd); return; }
     const lk = e.target.closest('[data-like]'); if (lk) { toggleLike(c, +lk.dataset.like); return; }
     const b = e.target.closest('[data-act]'); if (!b) return;
@@ -1299,10 +1394,13 @@ $('#tgConnect').onclick = () => {
   setTimeout(() => { $('#tgState').innerHTML = '<b style="color:#2F6A43">✓ Подключено</b> · @popova_v'; $('#tgConnect').textContent = 'Отключить'; }, 3000);
 };
 
+function fitTop() { const t = document.querySelector('.top'); document.documentElement.style.setProperty('--topH', Math.round(t.getBoundingClientRect().bottom) + 'px'); }
+addEventListener('resize', fitTop); $('#pbX').onclick = () => { document.body.classList.add('pb-hidden'); fitTop(); };
 $('#ctabs').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; tab = b.dataset.t; renderList(); };
 $('#chats').onclick = e => { const el = e.target.closest('.chat'); if (el) openChat(el.dataset.id); };
 $('#chats').onkeydown = e => { if (e.key === 'Enter') { const el = e.target.closest('.chat'); if (el) openChat(el.dataset.id); } };
 $('#chatSearch').oninput = renderList;
 renderList();
-if (innerWidth > 820) openChat('trio');
+fitTop();
+if (innerWidth > 860) openChat('trio');
 </script></body></html>
