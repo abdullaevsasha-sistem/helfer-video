@@ -737,13 +737,25 @@ dialog .df button.primary{background:var(--green);color:#fff;border-color:var(--
 .alist a i.x{background:var(--ok-bg);color:var(--ok)}.alist a i.w{background:#E3ECF8;color:#2D5E9E}.alist a i.l{background:var(--lime-2);color:var(--green)}
 .alist a small{display:block;color:var(--ink-3)}
 .alist .empty{color:var(--ink-3);font-size:13px;padding:8px 0}
+/* уведомления — в стиле системных уведомлений macOS */
+#toasts{position:fixed;right:16px;top:calc(var(--topH,128px) + 84px);z-index:350;display:grid;gap:8px;width:356px;pointer-events:none}
+#toasts>*{pointer-events:auto}
+.ntf{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr);gap:2px 11px;align-items:start;padding:11px 14px 12px 12px;border-radius:16px;background:rgba(234,238,233,.9);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px rgba(20,40,30,.16),0 1px 3px rgba(20,40,30,.08),inset 0 0 0 .5px rgba(0,0,0,.06);color:var(--ink);font-size:13px;line-height:1.35;cursor:pointer;animation:ntfin .32s cubic-bezier(.2,.9,.3,1.2)}
+.ntf:hover{background:rgba(240,243,239,.96)}
+.ntf .ic{grid-row:1/4;width:38px;height:38px;border-radius:10px;background:linear-gradient(160deg,var(--green-2),var(--forest));color:var(--lime);display:grid;place-items:center;font-weight:700;font-size:17px;box-shadow:0 2px 6px rgba(22,62,52,.3)}
+.ntf .hd{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.3px}
+.ntf .hd i{font-style:normal;text-transform:none;letter-spacing:0}
+.ntf b{display:block;font-weight:650;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ntf b em{font-style:normal;color:var(--green);}
+.ntf .tx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink-2)}
+.ntf .x{position:absolute;left:-7px;top:-7px;width:20px;height:20px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:#fff;color:var(--ink-2);box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer;opacity:0;transition:opacity .15s}
+.ntf .x svg{display:block}
+.ntf:hover .x,.ntf .x:focus-visible{opacity:1}
+.ntf .x:hover{background:var(--lime-2);color:var(--forest)}
+.closeall{justify-self:end;border:1px solid rgba(255,255,255,.7);background:rgba(244,246,243,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--ink-2);border-radius:14px;padding:5px 12px;cursor:pointer;font-size:12px;box-shadow:0 4px 14px rgba(20,40,30,.14)}
+.closeall:hover{color:var(--forest);background:#fff}
+@keyframes ntfin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 /* уведомления */
-#toasts{position:fixed;right:24px;bottom:110px;z-index:350;display:grid;gap:8px;width:340px}
-.ntf{background:var(--forest);color:#fff;border-radius:12px;padding:11px 36px 11px 14px;box-shadow:0 12px 30px rgba(0,0,0,.25);font-size:13.5px;line-height:1.4;position:relative;cursor:pointer;animation:toastin .25s ease}
-.ntf b{color:var(--lime);display:block}
-.closeall{justify-self:end;border:0;background:var(--forest-2);color:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:12.5px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
-.ntf .x{position:absolute;right:8px;top:8px;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:6px;width:22px;height:22px;cursor:pointer;line-height:1}
-.ntf small{display:block;color:#B9CDBF;margin-top:3px;font-size:11.5px}
 /* карточка задачи (как в программе) */
 #taskPage{width:min(1000px,96vw)}
 #taskPage .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;padding:16px 20px}
@@ -841,8 +853,11 @@ dialog .df button.primary{background:var(--green);color:#fff;border-color:var(--
  .mention{left:8px;right:8px;bottom:62px}
  .msgr.showinfo .info{display:block!important;position:fixed;inset:var(--topH,110px) 0 0 0;z-index:30;padding:12px 16px calc(16px + env(safe-area-inset-bottom));background:#fff;overflow:auto}
  .info-x{display:flex;align-items:center;gap:8px;border:0;background:var(--paper);border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer;margin-bottom:8px}
- #toasts{left:10px;right:10px;width:auto;top:calc(var(--topH,110px) + 8px);bottom:auto}
+ #toasts{left:8px;right:8px;width:auto;top:calc(env(safe-area-inset-top) + 8px)}
  .ntf{font-size:14px}
+ .ntf .x{opacity:1;left:auto;right:8px;top:8px;background:rgba(0,0,0,.06);box-shadow:none}
+ .ntf .hd{padding-right:22px}
+ @keyframes ntfin{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
  dialog{width:100vw;max-width:100vw;max-height:92dvh;margin:auto 0 0;border-radius:16px 16px 0 0}
  dialog .two{grid-template-columns:1fr}
  dialog input,dialog select,dialog textarea{font-size:16px}
@@ -1356,10 +1371,11 @@ function beep() {
 }
 function notify(title, text, onOpen, sound) {
   const d = document.createElement('div'); d.className = 'ntf';
-  d.innerHTML = `<b>${esc(title)}</b>${esc(text)}${onOpen ? '<small>Нажмите, чтобы открыть</small>' : ''}<button class="x" aria-label="Закрыть уведомление">✕</button>`;
+  d.innerHTML = `<span class="ic" aria-hidden="true">Х</span><span class="hd">Хелфер · ${sound ? 'Сообщения' : 'Программа'}<i>сейчас</i></span><b>${esc(title)}</b><span class="tx">${esc(text)}</span><button class="x" aria-label="Закрыть уведомление"><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>`;
+  d.title = onOpen ? 'Нажмите, чтобы открыть' : '';
   d.onclick = e => { d.remove(); if ($('#toasts').querySelectorAll('.ntf').length < 2) $('#toasts .closeall')?.remove(); if (!e.target.closest('.x') && onOpen) onOpen(); };
-  const box = $('#toasts'); box.querySelector('.closeall')?.remove(); box.appendChild(d);
-  while (box.querySelectorAll('.ntf').length > 4) box.querySelector('.ntf').remove();
+  const box = $('#toasts'); box.querySelector('.closeall')?.remove(); box.prepend(d);
+  while (box.querySelectorAll('.ntf').length > 4) [...box.querySelectorAll('.ntf')].pop().remove();
   if (box.querySelectorAll('.ntf').length > 1) { const b = document.createElement('button'); b.className = 'closeall'; b.textContent = 'Закрыть все'; b.onclick = () => box.innerHTML = ''; box.appendChild(b); }
   if (sound) beep();
 }
